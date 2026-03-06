@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Gift For You</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:#00ff9c;
+font-family:monospace;
+overflow:hidden;
+}
+
+#matrix{
+position:fixed;
+top:0;
+left:0;
+z-index:1;
+}
+
+.container{
+position:relative;
+z-index:2;
+text-align:center;
+padding-top:80px;
+}
+
+.box{
+width:70%;
+margin:auto;
+border:2px solid #00ff9c;
+padding:30px;
+background:rgba(0,0,0,0.8);
+}
+
+#terminal{
+text-align:left;
+margin-top:20px;
+}
+
+#progress{
+width:100%;
+border:1px solid #00ff9c;
+margin-top:20px;
+}
+
+#bar{
+height:20px;
+width:0%;
+background:#00ff9c;
+}
+
+button{
+padding:10px 20px;
+margin-top:20px;
+cursor:pointer;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+color:white;
+z-index:999;
+text-align:center;
+padding-top:200px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<div class="box">
+
+<h1>Ladle Kardena Galte Hogaya Hack</h1>
+
+<div id="terminal"></div>
+
+<div id="progress">
+<div id="bar"></div>
+</div>
+
+<p id="device"></p>
+
+<button onclick="showPopup()">Security Result</button>
+
+</div>
+
+</div>
+
+
+<div id="popup" class="popup">
+
+<h2 style="color:red;">Cybersecurity Awareness Message</h2>
+
+<p>
+This was a cybersecurity awareness simulation.<br>
+Unknown links can expose your device information.<br>
+Always verify links before clicking.
+</p>
+
+<button onclick="closePopup()">Close</button>
+
+</div>
+
+
+<script>
+
+let lines=[
+"Connecting to network...",
+"Scanning browser environment...",
+"Analyzing link behavior...",
+"Checking vulnerabilities...",
+"Security scan complete."
+];
+
+let i=0;
+
+function typeLine(){
+
+if(i<lines.length){
+
+document.getElementById("terminal").innerHTML+=lines[i]+"<br>";
+
+i++;
+
+setTimeout(typeLine,1200);
+
+}
+
+}
+
+typeLine();
+
+
+// progress bar
+
+let width=0;
+
+let interval=setInterval(function(){
+
+if(width>=100){
+
+clearInterval(interval);
+
+}else{
+
+width++;
+
+document.getElementById("bar").style.width=width+"%";
+
+}
+
+},60);
+
+
+// device info
+
+let info="Browser: "+navigator.userAgent+
+"<br>Platform: "+navigator.platform+
+"<br>Language: "+navigator.language;
+
+document.getElementById("device").innerHTML=info;
+
+
+// popup
+
+function showPopup(){
+
+document.getElementById("popup").style.display="block";
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+
+
+// matrix animation
+
+let canvas=document.getElementById("matrix");
+
+let ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+
+canvas.width=window.innerWidth;
+
+let letters="01";
+
+letters=letters.split("");
+
+let fontSize=14;
+
+let columns=canvas.width/fontSize;
+
+let drops=[];
+
+for(let x=0;x<columns;x++)
+drops[x]=1;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#0F0";
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+let text=letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,33);
+
+</script>
+
+</body>
+</html>
